@@ -40,7 +40,7 @@ You will need a Python 3 environment with the following packages:
 - `pandas`
 - `matplotlib`
 - `h5py`
-- `jupyterlab` (or `notebook`)
+- `notebook`
 
 We will use these packages to explore PyROOT and compare ROOT's data storage capabilities with other formats, including HDF5, CSV, JSON, and optionally Python pickle.
 
@@ -78,7 +78,7 @@ We will install ROOT and the Python dependencies from `conda-forge`.
 conda create -n demystifying-root -c conda-forge \
     --override-channels \
     "root>=6.34" python numpy pandas matplotlib \
-    h5py jupyterlab make cxx-compiler
+    h5py notebook make cxx-compiler
 ```
 
 This may take a few minutes, depending on your system.

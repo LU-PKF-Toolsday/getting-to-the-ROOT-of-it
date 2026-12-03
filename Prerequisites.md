@@ -29,8 +29,9 @@ Check your installation:
 g++ --version
 make --version
 ```
-For g++, minimum required: **GCC 9**, preferred: **GCC 11 or newer**
-For GNU Make, minimum required:	**4.0**, preferred:	**4.3 or newer**
+For g++, minimum required: **GCC 9**, preferred: **GCC 11 or newer**.
+
+For GNU Make, minimum required:	**4.0**, preferred:	**4.3 or newer**.
 
 ## 3. Python and Jupyter Notebook
 
@@ -70,7 +71,7 @@ Verify the installation:
 conda --version
 ```
 
-### Step 2: Create the tutorial environment
+### Step 2: Create the exercise environment
 
 We will install ROOT and the Python dependencies from `conda-forge`.
 
@@ -91,7 +92,7 @@ conda activate demystifying-root
 
 You should now see `(demystifying-root)` at the beginning of your terminal prompt.
 
-**Note:** Remember to activate this environment whenever you work through the tutorial.
+**Note:** Remember to activate this environment whenever you work through the exercises.
 
 
 ## 5. Verify your setup
@@ -121,7 +122,7 @@ python -c "import ROOT; print(ROOT.gROOT.GetVersion())"
 **Jupyter:**
 
 ```bash
-jupyter lab
+jupyter notebook
 ```
 
 Inside a Python notebook, try:
@@ -137,7 +138,7 @@ This is NOT a ROOT tutorial. However, no prior experience with ROOT is assumed, 
 
 ### Using a remote cluster or HEP computing environment
 
-If you plan to follow this tutorial on a remote computing cluster, such as **LUNARC (cosmos)**, or on one of the **HEP computing machines**, chances are that ROOT, Python, and the required packages are already installed or can be made available through environment modules (`module load`) or **CVMFS**.
+If you plan to follow this on a remote computing cluster, such as **LUNARC (cosmos)**, or on one of the **HEP computing machines**, chances are that ROOT, Python, and the required packages are already installed or can be made available through environment modules (`module load`) or **CVMFS**.
 
 In such cases, you may not need to install anything yourself.
 

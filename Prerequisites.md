@@ -144,3 +144,17 @@ In such cases, you may not need to install anything yourself.
 
 Feel free to contact me at **nairit.sur@fysik.lu.se** beforehand if you would like help checking or setting up your environment, so that everything is ready before we begin.
 
+
+### Known issues 
+
+If text renders incorrectly in `TBRowser`, try 
+
+```bash
+fc-cache -fr
+fc-match sans
+fc-match helvetica
+```
+while inside the environment
+
+
+

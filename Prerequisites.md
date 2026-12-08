@@ -4,7 +4,7 @@ Before getting to the ROOT of things, make sure your system is ready!
 
 ## 1. Get a reasonably recent version of ROOT (≥ 6.34)
 
-I used **ROOT 6.34.02** for all the activities for this session.
+I used **ROOT 6.34.04** for all the activities for this session.
 
 You can find installation instructions on the [official ROOT website](https://root.cern.ch/install/).
 
@@ -146,6 +146,12 @@ Feel free to contact me at **nairit.sur@fysik.lu.se** beforehand if you would li
 
 
 ### Known issues 
+
+You may have to chane the following in your `.rootrc` file.
+
+```bash
+Browser.Name:      TRootBrowser
+```
 
 If text renders incorrectly in `TBRowser`, try 
 

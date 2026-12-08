@@ -94,5 +94,60 @@ g++ main.cpp -o inspect_events $(root-config --cflags --libs)
 -  builds a normal executable, with no ROOT prompt needed, best for batch jobs and larger projects (usually with CMake)
 
 
+### 5. Create a custom C++ class and store it in a ROOT file
+
+#### use `make` to automate compilation and allow calling compiled C++ from Python
+
+This is a simple **Linux-only** follow-up to the previous exercise. The Makefile targets Linux (`.so` and `$ORIGIN` RPATH). macOS uses `.dylib`/`@loader_path`. The library name and linker flags for macOS needs to be adapted. 
+
+
+It adds a `DimuonCandidate` object branch containing a `ROOT::Math::PtEtaPhiMVector`, two selected muon indices, the invariant mass, and a `std::vector<float>` of the selected muon transverse momenta.
+
+
+```bash
+cd makeExample
+
+make
+
+./custom_class
+```
+
+The program writes:
+
+-  `../../data/events_with_customClass.root` containing a `Dimuons` tree with scalar `event_id`, scalar `dimuon_mass`, and custom `candidate` class branch, plus histogram `hMass`.
+
+
+#### Inspect the custom branch
+
+```bash
+root -l
+```
+
+Then, inside ROOT:
+
+```cpp
+
+gSystem->Load("./libDimuonCandidate.so");
+
+TFile *f = TFile::Open("../../data/events_with_customClass.root");
+
+new TBrowser()
+```
+
+#### Call the compiled function from Python
+
+```bash
+
+python callFunction.py
+
+```
+
+#### Useful Make commands
+
+```bash
+make             # Build the dictionary library and executable
+make clean       # Remove generated build outputs
+make -n          # Show the build commands without running them
+```
 
 

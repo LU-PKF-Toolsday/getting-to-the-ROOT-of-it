@@ -36,8 +36,8 @@ void inspect_events(const char* filename = "../data/toy_heterogeneous_events_10k
     Long64_t event_id;
     float dimuon_mass;
 
-    newTree.Branch("event_id", &event_id, "event_id/L");
-    newTree.Branch("dimuon_mass", &dimuon_mass, "dimuon_mass/F");
+    newTree.Branch("event_id", &event_id);
+    newTree.Branch("dimuon_mass", &dimuon_mass);
 
     TH1F hMass("hMass", "Dimuon mass;Mass [GeV];Events",
                100, 0, 100);
@@ -54,13 +54,8 @@ void inspect_events(const char* filename = "../data/toy_heterogeneous_events_10k
         int pos = -1, neg = -1;
 
         for (int i = 0; i < (int)muons.GetSize(); ++i) {
-            if (charge[i] > 0 &&
-                (pos == -1 || muons[i] > muons[pos]))
-                pos = i;
-
-            if (charge[i] < 0 &&
-                (neg == -1 || muons[i] > muons[neg]))
-                neg = i;
+            if (charge[i] > 0 && (pos < 0 || muons[i] > muons[pos])) pos = i;
+            if (charge[i] < 0 && (neg < 0 || muons[i] > muons[neg])) neg = i;
         }
 
         // Calculate mass if an opposite-sign pair exists
